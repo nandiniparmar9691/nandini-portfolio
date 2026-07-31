@@ -9,7 +9,7 @@ export const personalInfo = {
   email: "nandiniparmar9691@gmail.com",
   phone: "+91-9691192805",
   location: "Indore, Madhya Pradesh, India",
-  resumeUrl: "/resume.pdf",
+  resumeUrl: "/NandiniResume.pdf",
 };
 
 export const navLinks = [
