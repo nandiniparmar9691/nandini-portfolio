@@ -54,7 +54,7 @@ export default function About() {
                   </div>
                 ) : (
                   <img
-                    src={personalInfo.photo}
+                    src="/nandini1.png"
                     alt={personalInfo.name}
                     className="h-full w-full object-cover"
                     onError={() => setImgError(true)}
