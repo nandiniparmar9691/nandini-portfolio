@@ -2,14 +2,30 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 const VOICE_ENABLED_KEY = "voiceEnabled";
 
-function pickFemaleVoice() {
-  const voices = window.speechSynthesis?.getVoices?.() || [];
+const MALE_PATTERNS = /david|mark|\bguy\b|ravi|\bmale\b/i;
+
+const FEMALE_PATTERNS = /female|woman|samantha|karen|zira|neerja|heera|aria/i;
+
+function pickFemaleVoice(voices) {
   if (!voices.length) return null;
-  const preferred = voices.find(
-    (v) => /female|samantha|google uk english female|zira|microsoft zira/i.test(v.name)
-  );
-  const en = voices.find((v) => v.lang?.toLowerCase().startsWith("en"));
-  return preferred || en || voices[0];
+  const candidates = voices.filter((v) => !MALE_PATTERNS.test(v.name));
+  if (!candidates.length) return null;
+  const matchers = [
+    (v) => /neerja/i.test(v.name),
+    (v) => /heera/i.test(v.name),
+    (v) => /google english india/i.test(v.name),
+    (v) => /google uk english female/i.test(v.name),
+    (v) => /zira/i.test(v.name),
+    (v) => /aria/i.test(v.name),
+    (v) => /en-in/i.test(v.lang || "") && /female|woman/i.test(v.name),
+    (v) => FEMALE_PATTERNS.test(v.name),
+  ];
+  for (const match of matchers) {
+    const found = candidates.find(match);
+    if (found) return found;
+  }
+  const en = candidates.find((v) => v.lang?.toLowerCase().startsWith("en"));
+  return en || null;
 }
 
 function getStoredVoiceEnabled() {
@@ -54,11 +70,12 @@ export function useSpeech(script) {
       if (!supported || mutedRef.current || speakingRef.current || !enabledRef.current) return;
       const synth = window.speechSynthesis;
       const utterance = new SpeechSynthesisUtterance(script);
-      const voice = pickFemaleVoice();
+      const voice = pickFemaleVoice(synth.getVoices?.() || []);
       if (voice) utterance.voice = voice;
-      utterance.lang = "en-US";
-      utterance.rate = 1;
+      utterance.lang = "en-IN";
+      utterance.rate = 0.98;
       utterance.pitch = 1;
+      utterance.volume = 1;
       utterance.onend = () => {
         speakingRef.current = false;
         setSpeaking(false);
@@ -67,6 +84,7 @@ export function useSpeech(script) {
       utterance.onerror = () => {
         speakingRef.current = false;
         setSpeaking(false);
+        onEnd?.();
       };
       speakingRef.current = true;
       synth.speak(utterance);

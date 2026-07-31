@@ -6,7 +6,7 @@ import { useSpeech } from "./useSpeech";
 const STORAGE_KEY = "nandini-portfolio-intro-seen";
 
 const introScript =
-  "Hello and welcome! I'm Nandini Parmar, a Full Stack Developer passionate about building modern, scalable, and user-friendly web applications. I enjoy solving real-world problems through clean code and creating intuitive digital experiences. Thank you for visiting my portfolio. Feel free to explore my projects, skills, and experience. I hope you enjoy your visit!";
+  "Hello! I'm Nandini Parmar, a Full Stack Developer. Welcome to my portfolio. Feel free to explore my projects, skills, and experience. Thank you for visiting!";
 
 export default function VoiceIntroduction() {
   const [popupOpen, setPopupOpen] = useState(false);
