@@ -180,6 +180,16 @@ export const projectsData = [
     live: "#",
     category: "Frontend",
   },
+  {
+    id: 5,
+    title: "AI Career Assistant",
+    description: "An AI-powered career platform that helps users analyze resumes, calculate ATS scores, analyze job descriptions, match resumes with job descriptions, identify skill gaps, generate personalized career roadmaps, prepare interview questions, conduct mock interviews, build ATS-friendly resumes, track job applications, and view career analytics.",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80",
+    tech: ["React.js", "Node.js", "Express.js", "MongoDB", "Gemini AI", "JWT"],
+    github: "https://github.com/nandiniparmar9691/AI-Career-Assistant",
+    live: "https://ai-career-assistant-steel.vercel.app",
+    category: "Full Stack",
+  },
 ];
 
 export const socialLinks = {
@@ -189,7 +199,7 @@ export const socialLinks = {
 };
 
 export const counters = [
-  { label: "Projects", value: 4, suffix: "+" },
+  { label: "Projects", value: 5, suffix: "+" },
   { label: "Internships", value: 3, suffix: "" },
   { label: "Technologies", value: 15, suffix: "+" },
 ];
