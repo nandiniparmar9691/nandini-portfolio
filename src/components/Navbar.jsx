@@ -49,7 +49,7 @@ export default function Navbar() {
           ))}
           <a
             href={personalInfo.resumeUrl}
-            download
+            download="Nandini_Parmar_Resume.pdf"
             className="flex items-center gap-2 rounded-xl border border-[#2A2A2A] bg-white/5 px-4 py-2 text-sm font-medium transition-all hover:bg-white/10"
           >
             <FiDownload className="text-xs" /> Resume
@@ -93,7 +93,7 @@ export default function Navbar() {
             ))}
             <a
               href={personalInfo.resumeUrl}
-              download
+              download="Nandini_Parmar_Resume.pdf"
               className="mt-3 flex items-center justify-center gap-2 rounded-xl border border-[#2A2A2A] bg-white/5 px-4 py-3 text-sm font-medium transition-all hover:bg-white/10"
               onClick={() => setOpen(false)}
             >

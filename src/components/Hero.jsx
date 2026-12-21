@@ -100,7 +100,7 @@ export default function Hero() {
           >
             <a
               href={personalInfo.resumeUrl}
-              download
+              download="Nandini_Parmar_Resume.pdf"
               className="flex items-center gap-2 rounded-xl border border-[#2A2A2A] bg-white/5 px-6 py-3 text-sm font-medium text-white transition-all hover:bg-white/10 sm:text-base"
             >
               <FiDownload /> Resume
